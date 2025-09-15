@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Một món quà đặc biệt!</title>
+    
+    <!-- ================== PHẦN CSS ĐƯỢC NHÚNG VÀO ĐÂY ================== -->
+    <style>
+        /* Cài đặt chung */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            text-align: center;
+            transition: background-color 0.5s;
+        }
+
+        /* Màn hình ban đầu */
+        #initial-screen {
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        #initial-screen h1 {
+            color: #333;
+        }
+
+        #initial-screen p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        #trick-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        #trick-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Màn hình "Bị lừa" */
+        #trick-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #trick-screen h1 {
+            font-size: 5rem;
+            color: #ff4136; /* Màu đỏ */
+            text-transform: uppercase;
+            animation: shake 0.5s infinite;
+        }
+
+        #trick-screen img {
+            width: 200px;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        #trick-screen p {
+            font-size: 1.2rem;
+            color: #aaa;
+        }
+
+        /* Lớp tiện ích để ẩn phần tử */
+        .hidden {
+            display: none;
+        }
+
+        /* Hiệu ứng động */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Màn hình ban đầu -->
+    <div id="initial-screen">
+        <h1>Một bất ngờ đang chờ bạn!</h1>
+        <p>Hãy nhấn vào nút bên dưới để nhận phần quà của mình.</p>
+        <button id="trick-button">Nhận quà ngay!</button>
+    </div>
+
+    <!-- Màn hình "Bị lừa" (bị ẩn lúc đầu bởi CSS ở trên) -->
+    <div id="trick-screen" class="hidden">
+        <h1>BẠN ĐÃ BỊ LỪA!</h1>
+        <img src="g.png" alt="Troll face">
+        <p>(Trò đùa thôi mà, vui vẻ nhé!)</p>
+    </div>
+
+    <!-- Âm thanh sẽ phát khi bị lừa -->
+    <audio id="troll-sound" src="https://www.myinstants.com/media/sounds/troll-laugh.mp3"></audio>
+
+    <!-- ================== PHẦN JAVASCRIPT ĐƯỢC NHÚNG VÀO ĐÂY ================== -->
+    <script>
+        // Lấy các phần tử từ HTML
+        const trickButton = document.getElementById('trick-button');
+        const initialScreen = document.getElementById('initial-screen');
+        const trickScreen = document.getElementById('trick-screen');
+        const trollSound = document.getElementById('troll-sound');
+
+        // Thêm sự kiện "click" cho nút bấm
+        trickButton.addEventListener('click', () => {
+            // 1. Ẩn màn hình ban đầu
+            initialScreen.style.display = 'none';
+
+            // 2. Hiện màn hình "bị lừa"
+            trickScreen.classList.remove('hidden');
+
+            // 3. Phát âm thanh
+            trollSound.play();
+        });
+    </script>
+
+</body>
+</html>
